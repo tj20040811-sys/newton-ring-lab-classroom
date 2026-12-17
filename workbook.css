@@ -65,6 +65,8 @@ main{min-width:0}
 #micrometerTools input{max-width:95%;width:260px}
 .dial-fine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .dial-fine button{font-size:13px;padding:5px 4px;color:#e6f5eb;background:#244347;border-color:#58716a}
+.mic-presets{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.mic-presets button{font-size:12px;padding:5px 9px;color:#eaf6ee;background:#1d3b3f;border-color:#4d6b66}
 #readingHint:not(:empty){margin:.45rem 0;color:#873e26}
 #measure #entryForm{padding:5px 18px}
 #pasteNotice{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;border-radius:8px;background:#183e33;color:white}

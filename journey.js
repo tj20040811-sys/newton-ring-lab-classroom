@@ -177,7 +177,11 @@ const fine=el("div");fine.className="dial-fine";
 for(const [caption,delta] of [["−0.10 mm",-0.10],["+0.10 mm",0.10],["−0.01 mm",-0.01],["+0.01 mm",0.01]]){
   fine.append(action(caption,()=>moveMic((Number(micRange.value)/1000)+delta)));
 }
-toolsBox.append(coarse,fine);by("scene").after(toolsBox);toolsBox.hidden=true;
+const presets=el("div");presets.className="mic-presets";
+for(const [caption,targetPos] of [["0 环中心 (24.034)",MIC_CENTER_MM],["① 右 55 环 (29.426)",MIC_POS_R55],["② 右 50 环 (29.175)",MIC_POS_R50],["③ 左 50 环 (18.892)",MIC_POS_L50]]){
+  presets.append(action(caption,()=>moveMic(targetPos)));
+}
+toolsBox.append(coarse,fine,presets);by("scene").after(toolsBox);toolsBox.hidden=true;
 
 const micCanvas=by("scene");
 let dragStartX=null,dragStartPos=null;

@@ -21,10 +21,11 @@ const lessons=[
     page:3,
     ref:"表 8-1 · 左右暗环位置测量",
     steps:[
-      "第 1 步 · 寻找中心零级暗斑。先将标尺调到可移动范围中点附近（约 24.03 mm），使叉丝对准 0 级暗斑中心。",
-      "第 2 步 · 过冲再退回右 50 环。先向右移过右 55 环，再向左退回并使叉丝对准右 50 环暗纹（读数 29.175 mm）。",
-      "第 3 步 · 单向向左扫描至左 50 环。沿同一方向连续转动鼓轮，穿过中心一直测到左 50 环暗纹（读数 18.892 mm），中途切勿回移。",
-      "第 4 步 · 计算第 50 环直径。用右 50 环位置减去左 50 环位置：d_50 = 29.175 − 18.892 = 10.283 mm。"
+      "第 1 步 · 寻找中心零级暗斑。先将标尺调到可移动范围中点附近（约 24.034 mm），使叉丝对准 0 环暗斑中心。",
+      "第 2 步 · 先移到右 55 环位置（约 29.426 mm）。避免直接停在右 50 环后需要倒转产生空程差。",
+      "第 3 步 · 返回到右 50 环开始测量（29.175 mm）。使鼓轮向左咬合齿轮，之后保持一直向左转动。",
+      "第 4 步 · 通过中心继续向左测量，一直测到左 50 环（18.892 mm），中途不能回移。",
+      "第 5 步 · 计算第 50 环直径：d_50 = 29.175 − 18.892 = 10.283 mm。"
     ],
     q:"根据上述右 50 环（29.175 mm）与左 50 环（18.892 mm）的读数，第 50 级暗环的直径 d_50 是多少 mm？",
     answer:"10.283",
@@ -69,15 +70,15 @@ function save(){
 
 const canvas=by("scene"),ctx=canvas.getContext("2d");
 let lesson=0,progress=0,timer=null,stepFrame=null,stepTarget=null;
-const micStops=[0,33,66,100];
+const micStops=[0,25,42,72,100];
 
-function micStep(){return progress<33?0:progress<66?1:progress<100?2:3;}
+function micStep(){return progress<25?0:progress<42?1:progress<72?2:progress<100?3:4;}
 function micPosition(){
   const smooth=(a,b)=>{const u=Math.max(0,Math.min(1,(progress-a)/(b-a)));return u*u*(3-2*u);};
-  // 0%: 24.034 (center) -> 22%: 29.70 (past R55) -> 33%: 29.175 (R50) -> 66%..95%: 18.892 (L50)
-  if(progress<=22)return 24.0335+(29.70-24.0335)*smooth(4,22);
-  if(progress<=33)return 29.70+(29.175-29.70)*smooth(22,33);
-  return 29.175+(18.892-29.175)*smooth(40,86);
+  if(progress<=25)return MIC_CENTER_MM+(MIC_POS_R55-MIC_CENTER_MM)*smooth(2,25);
+  if(progress<=42)return MIC_POS_R55+(MIC_POS_R50-MIC_POS_R55)*smooth(25,42);
+  if(progress<=72)return MIC_POS_R50+(MIC_CENTER_MM-MIC_POS_R50)*smooth(42,72);
+  return MIC_CENTER_MM+(MIC_POS_L50-MIC_CENTER_MM)*smooth(72,100);
 }
 
 function line(x,y,X,Y,color,width=2){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
@@ -237,7 +238,7 @@ function draw(){
   for(let y=0;y<330;y+=40)line(0,y,880,y,"#1b353b",1);
   const t=progress/100;
   if(lesson===0)drawNewtonPrinciple(t);
-  else if(lesson===1)drawMicrometer(ctx,micPosition());
+  else if(lesson===1)drawMicrometer(ctx,micPosition(),progress);
   else drawBacklash(t);
 
   const step=Math.min(3,Math.floor(progress/25));
@@ -245,10 +246,10 @@ function draw(){
   if(lesson===0&&opticsView==="ringdist")caption="切换不同曲率半径 R，对比同一级次暗环的半径变化与“内疏外密”的平方根规律。";
   if(lesson===1){
     caption=lessons[1].steps[micStep()];
-    if(progress>4&&progress<22)caption="先向右移动穿过右 50 环至 55 环外侧（29.70 mm）。";
-    if(progress>=22&&progress<33)caption="反向向左退回，对准右 50 环（29.175 mm）并保持后续一直向左移动。";
-    if(progress>40&&progress<86)caption="单向连续向左穿过 0 级中心，前往左 50 环（18.892 mm），中途不回移。";
-    if(manualPos!==null)caption="手动测量 · 当前读数 "+manualPos.toFixed(3)+" mm（可与 29.175 / 18.892 mm 对比）";
+    if(progress>1&&progress<=25)caption="① 移到右 55 环位置（29.426 mm）：为消除后续测量时的空程差，先向右移过右 50 环。";
+    if(progress>25&&progress<=42)caption="② 返回到右 50 环开始测量（29.175 mm）：向左退回对准右 50 环，使齿轮向左咬合。";
+    if(progress>42&&progress<99.5)caption="③ 通过中心继续向左测量，一直测到左 50 环（18.892 mm），中途不能回移！";
+    if(manualPos!==null)caption="手动测量 · 当前读数 "+manualPos.toFixed(3)+" mm（可点击下方快捷定位对比 0 环 / 右 55 / 右 50 / 左 50 环）";
   }
   by("caption").textContent=caption;
   by("timeline").value=progress;
@@ -267,7 +268,7 @@ function answer(value){
     : value===unit.answer;
   draft.attempts[lesson].push({value:unit.choices?unit.choices[value]:String(value)+" mm",ok});
   save();
-  by("feedback").textContent=ok?"判断正确。"+unit.steps[3]:"再核对一次。"+unit.hint;
+  by("feedback").textContent=ok?"判断正确。"+unit.steps.at(-1):"再核对一次。"+unit.hint;
 }
 
 function select(i){
