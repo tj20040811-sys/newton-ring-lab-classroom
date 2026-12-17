@@ -1,0 +1,151 @@
+[hidden]{display:none!important}
+#shelf{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:30px 0}
+#shelf aside,.paper{background:#fffdf6;border:1px solid #c9c8b4;padding:22px;border-radius:12px}
+.desk{position:relative;min-height:500px;overflow:hidden;border-radius:12px;background:#a48161}
+.desk iframe{position:absolute;width:100%;height:100%;border:0;pointer-events:none}
+.cover-link{position:absolute;inset:0;display:grid;align-items:end;justify-items:center;padding:22px}
+.cover-link span{padding:12px 20px;background:#194d40;color:white;border-radius:24px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+#catalog{padding:0;list-style:none}
+#catalog li{display:flex;justify-content:space-between;border-bottom:1px solid #ddd8cb;padding:9px 0;color:#696e66}
+#catalog li a{font-weight:bold}
+.apparatus-gallery{display:block!important}
+.apparatus-gallery details,.principle-step{border-top:1px solid #ccd5cc;padding:12px 0}
+summary{cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}
+.sketch-pad{display:block;width:100%;height:auto;touch-action:none;border:1px solid #91aa9c;background:white;border-radius:6px}
+.paper img{max-width:100%;max-height:260px}
+.paper table{width:100%;font-size:12px}
+.paper p{white-space:pre-wrap}
+.paper{display:none}
+.identity{display:flex;gap:12px;flex-wrap:wrap}
+.identity input{width:160px;display:block}
+.spectrum button{font-size:.8rem}
+.paper svg{max-width:100%}
+@media(max-width:740px){#shelf{grid-template-columns:1fr}.desk{min-height:320px}}
+@media(prefers-reduced-motion:reduce){.ring-demo .rings-glow{animation:none}}
+#journey{position:sticky;top:0;z-index:5;display:flex;gap:5px;background:#f5f4ee;padding:8px max(2vw,calc((100vw - 1270px)/2));overflow-x:auto;border-bottom:1px solid #c3d3c9}
+#journey button{flex:0 0 auto;padding:7px 11px;background:#e8ede6;color:#244a3d;border:1px solid #b6c7bd;font-size:14px}
+#journey button[aria-current=step]{color:white;background:#1b5446}
+#journey button.passed::before{content:"✓ "}
+#login{border:1px solid #a9b8a8;border-radius:15px;width:min(400px,90vw);padding:28px;background:#fffdf6}
+#login::backdrop{background:#19392bc7}
+#measure section{background:#fffefa;border:1px solid #d7dcd3;border-radius:14px;padding:20px;margin:14px 0}
+#measure input{width:120px}
+#measure label{display:inline-block;margin:5px}
+#measure td input{width:5.3rem;font-variant-numeric:tabular-nums;padding:5px 6px}
+#measure td.computed{font-variant-numeric:tabular-nums;color:#1b4d3e;font-weight:600}
+#measure svg,.paper svg{width:100%;max-width:660px}
+#report .paper{display:block;margin:18px auto;max-width:900px;overflow:auto}
+#advance details{margin-top:16px}
+#micrometerTools{margin:12px 0;flex-wrap:wrap}
+main{min-width:0}
+#measure .scroll{overflow:auto}
+@media(max-width:650px){#journey{position:sticky;flex-wrap:nowrap;justify-content:flex-start}#journey button{font-size:13px}#measure section{padding:12px}.paper{padding:12px}}
+@page{size:A4 portrait;margin:16mm}
+@media print{
+  body.print-report>*:not(main),body.print-report main>*:not(#report),body.print-report #report>*:not(.paper){display:none!important}
+  body.print-report main,body.print-report #report,body.print-report #report .paper{display:block!important;width:auto;margin:0;padding:0;border:0;overflow:visible;background:white}
+  body.print-report{background:white;font:10.5pt/1.5 SimSun,serif}
+  .paper h1,.paper h2,.paper strong{break-after:avoid}
+  .paper h1{text-align:center}
+  .paper tr,.paper img,.paper svg{break-inside:avoid}
+  .paper table{border-collapse:collapse;font-size:8pt}
+  .paper th,.paper td{padding:3px;border:1px solid #aaa}
+  .paper h2{margin:12pt 0 4pt;font-size:14pt}
+}
+.sketch-tools,.palette,#reportActions,#answers{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sketch-tools{margin:12px 0}
+.palette button{background:white;color:#243d34;border-color:#afc0b7;padding:6px 10px}
+.palette button::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.4em;border-radius:50%;background:var(--ink);border:1px solid #72877b}
+.palette [aria-pressed=true]{box-shadow:inset 0 0 0 2px #235b47;background:#eaf4e9}
+#answers label{margin:0}
+#answers input{width:7.5em;max-width:100%}
+#micrometerTools{display:grid;grid-template-columns:minmax(0,7fr) minmax(180px,3fr);gap:10px;align-items:center;border-block:1px solid #355356;padding:10px 0}
+#micrometerTools label{display:grid;gap:.35em;margin:0;color:#cee3d8}
+#micrometerTools input{max-width:95%;width:260px}
+.dial-fine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.dial-fine button{font-size:13px;padding:5px 4px;color:#e6f5eb;background:#244347;border-color:#58716a}
+#readingHint:not(:empty){margin:.45rem 0;color:#873e26}
+#measure #entryForm{padding:5px 18px}
+#pasteNotice{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;border-radius:8px;background:#183e33;color:white}
+.paper,.card,.layout>*,#thinking{min-width:0}
+.paper p,#evidence p{overflow-wrap:anywhere}
+.paper .written-answer p{margin:.15em 0 .65em}
+.raw-sheet{display:none}
+@media(max-width:750px){.stage canvas{min-height:0}#micrometerTools{grid-template-columns:1fr}}
+@media print{
+  .paper h1{font-size:20pt}
+  .paper h2{font-size:14pt}
+  .paper strong{break-after:avoid}
+  .paper .written-answer{break-inside:avoid}
+  body.print-report #report .paper{max-width:none;border-radius:0;color:black}
+  .paper img{display:block;max-height:80mm;max-width:100%;object-fit:contain}
+  .raw-sheet{display:block;break-before:page;page-break-before:always;color:#111}
+  .raw-sheet h1{margin:0 0 2mm;text-align:center;letter-spacing:.08em}
+  .raw-sheet>p:first-of-type{text-align:center;margin:0 0 5mm}
+  .sheet-info{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm 3mm;margin-bottom:5mm;font-size:9pt}
+  .sheet-info span{display:flex;align-items:baseline;gap:1mm;white-space:nowrap}
+  .sheet-info i{flex:1;min-width:4mm;border-bottom:1px solid #444}
+  .raw-sheet table{table-layout:fixed;font-size:8.5pt}
+  .raw-sheet th,.raw-sheet td{height:8.5mm;text-align:center;border:1px solid #555;padding:1mm}
+  .raw-sheet h2{margin:5mm 0 2mm;font-size:12pt}
+  .handwriting-space{height:48mm;border:1px solid #777}
+  .raw-sheet>p:last-child{text-align:right;margin-top:7mm}
+}
+#references{margin:1rem 0}
+#referenceScore,#printProgress{font-size:.92rem}
+#printProgress{flex-basis:100%;margin:.35rem 0}
+#printProgress a{display:inline-block;margin-right:.5em;text-decoration:underline}
+@media print{
+  body.report-locked>*{display:none!important}
+  body.report-locked::before{content:"请先查看全部参考答案并看完第 7 环节的两段扩展演示，再打印实验报告。";display:block}
+}
+#opticsTools{margin:.35rem 0 .8rem}
+.ray-options{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0}
+.ray-options button{background:#203e41;color:#e6f5eb;border-color:#577572;padding:.32em .75em}
+.ray-options button[aria-pressed=true]{background:#d2efac;color:#19362a;border-color:#d2efac;font-weight:700}
+#rayReading{margin:.45em 0;color:#d6e6df;font-size:.94rem}
+.processing-sheet{display:none}
+.extension-nav,.extension-playback{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.extension-nav{margin:0 0 1rem}
+.extension-nav button{background:#edf2e8;color:#245446;border-color:#b5c7b7}
+.extension-nav button[aria-pressed=true]{background:#245e4f;color:white;border-color:#245e4f}
+#extensionCount{margin-left:auto;color:#415e53;font-size:.94rem}
+.extension-stage{padding:clamp(16px,3vw,32px)}
+.extension-stage h3{font-size:clamp(1.2rem,2.5vw,1.75rem)}
+.extension-optics{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:12px;scroll-margin-top:65px}
+.extension-optics figure{margin:0;overflow:hidden;background:#0d252a;border:1px solid #365056;border-radius:10px}
+.extension-optics figcaption{padding:8px 12px 4px;font-size:.87rem;color:#c3d8ce}
+.extension-optics canvas{width:100%;height:clamp(200px,24vw,290px);display:block;background:#0d252a}
+.extension-caption{margin:.7rem 0;color:#d8ece2;font-size:.96rem}
+.extension-settings{display:flex;flex-wrap:wrap;align-items:start;gap:12px 28px;margin:.9rem 0}
+.extension-settings label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .7rem;flex:1 1 180px;margin:0;color:#dcebe3}
+.extension-settings label.ext-check{display:flex;align-items:center;gap:.55rem;flex:1 1 160px;padding-top:4px;cursor:pointer}
+.extension-settings label.ext-check input{width:auto;margin:0}
+.extension-settings input[type=range],.extension-settings select{grid-column:1/-1;width:100%;margin:0}
+.extension-settings output{color:#ffdc8c;font-variant-numeric:tabular-nums}
+.extension-settings select{padding:5px 8px;color:#172e29;background:#f7faf5;border-radius:6px}
+.extension-playback{border-top:1px solid #466265;padding-top:12px;margin-top:12px}
+.extension-playback button{background:#ceec9e;color:#19392d;border-color:#ceec9e}
+.extension-playback progress{width:min(170px,32vw);accent-color:#b6d889}
+.extension-playback span{font-variant-numeric:tabular-nums}
+.extension-notes a{display:inline-block;margin:0 1rem .25rem 0;text-decoration:underline}
+.extension-notes .ext-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.extension-notes .ext-compare figure{margin:0;background:#f4f7f1;border:1px solid #d4ded3;border-radius:10px;padding:10px;text-align:center}
+.extension-notes .ext-compare img{max-height:175px;border-radius:6px}
+.extension-notes .ext-compare figcaption{font-size:13px;color:#3d544a;margin-top:6px}
+.extension-discussion label{margin:0;font-size:1.15rem}
+.extension-discussion textarea{width:100%;max-width:none}
+@media(max-width:650px){
+  .extension-optics{grid-template-columns:1fr}
+  .extension-notes .ext-compare{grid-template-columns:1fr}
+  .extension-settings{gap:10px}
+  .extension-settings label{font-size:.91rem}
+  #extensionCount{margin-left:0}
+}
+@media print{
+  .processing-sheet{display:grid;grid-template-rows:auto auto auto auto;align-content:start;gap:4mm;break-before:page;break-inside:avoid;page-break-before:always;font:12pt/1.55 "Times New Roman",SimSun,serif}
+  .paper .processing-sheet p{margin:0 0 2mm;color:black;white-space:normal}
+  .paper .processing-sheet .sheet-equation{font-size:13.5pt;line-height:1.45}
+  .sheet-equation math{font-size:1em;math-style:normal}
+}

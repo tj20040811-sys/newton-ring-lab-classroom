@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23194d40'/%3E%3Ccircle cx='16' cy='16' r='9' stroke='%23c6f894' fill='none' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='4.5' stroke='%23f6c667' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<title>牛顿环实验室 · 用牛顿环测透镜的曲率半径</title>
+<meta name="description" content="大学物理实验八：用动画预习读数显微镜与空程差消除，填写表 8-1 实测记录，计算曲率半径及不确定度，提交和批改报告。">
+<link rel="stylesheet" href="classroom.css?v=20261217-lab8">
+<link rel="stylesheet" href="workbook.css?v=20261217-lab8">
+</head>
+<body>
+<header>
+  <a class="brand" href="#learn"><b>◎</b> 牛顿环实验室</a>
+  <nav>
+    <a href="#shelf">实验书架</a>
+    <a href="#teacher">教师批改</a>
+    <button id="logout" hidden>退出课堂</button>
+  </nav>
+</header>
+<nav id="journey" aria-label="实验环节" hidden></nav>
+<main>
+  <section id="shelf">
+    <div class="desk">
+      <iframe title="实验册封面展示" src="book/" inert tabindex="-1"></iframe>
+      <a class="cover-link" href="#learn" aria-label="进入用牛顿环测透镜的曲率半径"><span>打开实验八 · 用牛顿环测透镜的曲率半径 →</span></a>
+    </div>
+    <aside>
+      <small>大学物理实验 · 上册</small>
+      <h2>本学期实验</h2>
+      <ol id="catalog"></ol>
+    </aside>
+  </section>
+
+  <div class="mast">
+    <div>
+      <small>大学物理实验　/　实验八</small>
+      <h1>用牛顿环测透镜的曲率半径</h1>
+    </div>
+    <div>
+      <span id="who"></span>
+      <p id="saveStatus" role="status" aria-live="polite">学习内容自动保存在本浏览器，同一学号登录可继续。</p>
+      <div id="draftTools">
+        <button type="button" id="backupDraft">备份草稿</button>
+        <button type="button" id="restoreDraft">恢复草稿</button>
+        <input type="file" id="draftFile" accept=".json,application/json" hidden>
+        <div id="draftStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="learn">
+    <div id="entryForm"></div>
+
+    <div class="prep-unit" data-panel="0">
+      <div class="goal-sheet">
+        <div>
+          <small>大学物理实验报告 · 预习</small>
+          <h2>实验目的</h2>
+          <ol>
+            <li><b>了解等厚干涉原理。</b>理解单色平行光垂直入射到平凸透镜与平玻璃板之间的空气薄膜时，上、下表面反射光产生等厚干涉条纹的物理过程与半波损失。</li>
+            <li><b>掌握用牛顿环测定平凸透镜曲率半径的方法。</b>学会用逐差法测量并计算 <i>d</i><sub>m</sub>² − <i>d</i><sub>n</sub>²，求平凸透镜的曲率半径 <i>R</i> 及不确定度。</li>
+            <li><b>学会使用读数显微镜以及钠光灯。</b>练习目镜消视差调焦、物镜由下而上调焦，并遵守单向旋转测微鼓轮以消除螺距空程差。</li>
+          </ol>
+        </div>
+        <figure class="spectrum">
+          <figcaption>钠光灯单色等厚干涉 · 教材选定波长</figcaption>
+          <div class="ring-demo" aria-label="中央零级暗斑与外疏内密的同心钠黄牛顿环示意">
+            <div class="rings-glow"></div>
+            <div class="cross-h"></div>
+            <div class="cross-v"></div>
+            <span>0 级暗斑</span>
+          </div>
+          <p>钠双线 588.966 nm 与 589.593 nm<br>实验取 λ = 589.3 ± 0.2 nm。内疏外密、零级中心为暗斑。</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="1" hidden>
+      <small>实验准备</small>
+      <h2>实验仪器</h2>
+      <dl class="instruments">
+        <dt>读数显微镜（分度值 0.01 mm）</dt>
+        <dd>带 45° 半反玻璃片 G 与十字叉丝分划板。主尺每格 1 mm，测微鼓轮一周 100 格，每格 0.01 mm（可估读至 0.001 mm），用于测量各暗环左右弦/直径位置。</dd>
+        <dt>牛顿环装置（R ≈ 855–1000 mm）</dt>
+        <dd>由一块曲率半径很大的平凸透镜和一块平玻璃板叠放在金属框架中组成，中间形成厚度从零向外递增的空气薄膜，四周有三颗调节螺钉。</dd>
+        <dt>钠光灯（λ = 589.3 ± 0.2 nm）</dt>
+        <dd>气体放电单色光源，发出 588.966 nm 和 589.593 nm 黄色双线。需与镇流器串联使用，点亮后保持连续工作，避免频繁开关。</dd>
+        <dt>实验光路与 45° 半反玻璃片</dt>
+        <dd>钠光灯置于显微镜一侧，水平光经物镜下方的 45° 玻璃片反射后垂直向下照射牛顿环，干涉反射光再竖直向上穿透玻璃片进入显微镜。</dd>
+      </dl>
+      <div class="apparatus-gallery" aria-label="实验仪器实物与视场图">
+        <figure>
+          <a class="apparatus-photo" href="instruments/microscope.jpg" target="_blank" rel="noopener" title="查看读数显微镜原图">
+            <img src="instruments/microscope.jpg" loading="lazy" alt="读数显微镜侧面图，包含目镜、上下调焦旋钮、物镜、读数标尺与水平测微鼓轮。">
+          </a>
+          <figcaption><strong>读数显微镜</strong><p>先调节目镜使叉丝清晰，再将物镜从最低点自下而上缓慢提升调焦，用视差法确认无相对晃动，然后单向转动鼓轮读数。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/newton-ring.jpg" target="_blank" rel="noopener" title="查看牛顿环装置原图">
+            <img src="instruments/newton-ring.jpg" loading="lazy" alt="黑色金属框中装有平凸透镜与平玻璃板的牛顿环装置，上方有三颗银色调节螺钉。">
+          </a>
+          <figcaption><strong>牛顿环装置</strong><p>调节螺钉仅作轻度固定，切勿拧得过紧，否则透镜与平晶受压产生弹性形变或碎裂；测量过程中严禁碰动牛顿环。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/sodium-lamp.jpg" target="_blank" rel="noopener" title="查看钠光灯原图">
+            <img src="instruments/sodium-lamp.jpg" loading="lazy" alt="配有镇流器底座的金属灯罩钠光灯，侧面有出光窗口。">
+          </a>
+          <figcaption><strong>钠光灯与配套镇流器</strong><p>点亮预热数分钟待发出稳定明亮的橙黄色单色光后，将灯窗正对显微镜下方的 45° 半透反射镜。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="apparatus-photo" href="instruments/setup.jpg" target="_blank" rel="noopener" title="查看完整实验光路布置原图">
+            <img src="instruments/setup.jpg" loading="lazy" alt="钠光灯在左侧照向右侧读数显微镜载物台上的牛顿环装置。">
+          </a>
+          <figcaption><strong>整体实验光路布置</strong><p>注意将显微镜底座下的反光镜转到背光一侧（避免杂散光干扰），调节灯距使视场均匀明亮，如视场图像为暗环同心圆即可开始测量。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card prep-unit" data-panel="2" hidden>
+      <small>实验原理 · 一</small>
+      <h2>等厚干涉与牛顿环的产生</h2>
+      <p>沿着光路追踪一束钠黄光如何垂直进入空气薄膜，并分析为什么同一厚度的圆周形成同一级暗环。</p>
+      <div class="figgrid">
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="牛顿环反射光路：钠光灯水平射向45度半透玻璃片G，向下垂直入射牛顿环N，再向上进入读数显微镜">
+            <g fill="none" stroke-width="2.4">
+              <rect x="315" y="74" width="46" height="62" rx="5" fill="#203b3f" stroke="#7ea398"/>
+              <rect x="300" y="136" width="76" height="22" rx="3" fill="#182e33" stroke="#6d8f86"/>
+              <rect x="130" y="18" width="48" height="34" rx="4" fill="#1c383d" stroke="#85aba2"/>
+              <path d="M138 52 L170 52 L162 66 L146 66 Z" fill="#24474d" stroke="#85aba2"/>
+              <path d="M134 114 L174 74" stroke="#9ec9d6" stroke-width="3"/>
+              <rect x="112" y="146" width="84" height="28" rx="3" fill="#163237" stroke="#6b8e85"/>
+              <path d="M122 152 Q154 166 186 152" stroke="#9fd3e0" fill="#274f57" fill-opacity=".45"/>
+              <rect x="122" y="164" width="64" height="10" fill="#2b555c" stroke="#9fd3e0" stroke-width="1.5"/>
+              <path d="M315 94 H154 M315 104 H162" stroke="#ffcf5c"/>
+              <path d="M154 94 V164 M162 86 V164" stroke="#ffcf5c"/>
+              <path d="M154 164 V66 M162 164 V66" stroke="#ffab40" stroke-dasharray="5 4"/>
+              <path d="M154 128 l-4 7 m4 -7 l4 7" stroke="#ffab40"/>
+              <path d="M238 94 l7 -4 m-7 4 l7 4" stroke="#ffcf5c"/>
+            </g>
+            <g fill="#eaf4ed" font-size="13">
+              <text x="184" y="38">读数显微镜</text>
+              <text x="183" y="96">45° 玻璃片 G</text>
+              <text x="206" y="165">牛顿环 N</text>
+              <text x="315" y="177">钠光灯</text>
+              <text x="14" y="196" fill="#bfd7cc">反射光向上穿透 G 进入显微镜，对比度高于透射光</text>
+            </g>
+          </svg>
+          <figcaption>图 1　用 45° 半透反射镜实现正入射与垂直观察</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 440 215" role="img" aria-label="平凸透镜下表面与平玻璃板上表面形成厚度为 e 的空气薄膜，下表面反射引入半波损失">
+            <g fill="none" stroke-width="2.2">
+              <path d="M168 18 V176" stroke="#85a199" stroke-dasharray="5 4"/>
+              <path d="M168 24 L276 146" stroke="#f0786c" stroke-width="2.5"/>
+              <path d="M62 122 Q168 168 274 122" stroke="#9ad0df" stroke-width="2.8"/>
+              <rect x="62" y="164" width="212" height="22" fill="#234950" stroke="#9ad0df"/>
+              <path d="M168 145 H276" stroke="#89dfaa" stroke-dasharray="4 3"/>
+              <path d="M276 145 V164" stroke="#ffdc79" stroke-width="3"/>
+              <path d="M245 48 V142 M254 48 V164" stroke="#ffca58" stroke-width="2"/>
+              <path d="M245 64 l-4 8 m4 -8 l4 8" stroke="#ffca58"/>
+              <path d="M254 88 l-4 8 m4 -8 l4 8" stroke="#ff9c42"/>
+            </g>
+            <g fill="#eaf4ed" font-size="13">
+              <text x="157" y="18">O</text>
+              <text x="231" y="88" fill="#f79b92">R</text>
+              <text x="214" y="138" fill="#99f0b8">r</text>
+              <text x="284" y="158" fill="#ffdc79">e</text>
+              <text x="72" y="114">平凸透镜 (n₁≈1.5)</text>
+              <text x="74" y="180">平玻璃板 (n₂≈1.5)</text>
+              <text x="292" y="62" fill="#ffd27a">上表面反射 ①</text>
+              <text x="292" y="84" fill="#ffa352">下表面反射 ②</text>
+              <text x="292" y="106" fill="#bfd7cc">(多半波损失 λ/2)</text>
+              <text x="18" y="206" fill="#bfd7cc">空气膜 (n=1)：δ = 2e + λ/2</text>
+            </g>
+          </svg>
+          <figcaption>图 2　空气薄膜等厚干涉光程差与几何关系</figcaption>
+        </figure>
+      </div>
+      <h3>从光程差到明暗条纹条件</h3>
+      <p>单色平行光垂直照射空气薄膜（折射率 n = 1）时，光束在平凸透镜下表面反射（光密→光疏，无半波损失）与在平玻璃板上表面反射（光疏→光密，存在 λ/2 半波损失）形成相干光。当薄膜厚度为 e 时，两束反射光的光程差为：</p>
+      <p class="equ">δ = 2e + λ/2 = { kλ (亮环，k = 1, 2, …) ； (2k + 1)λ/2 (暗环，k = 0, 1, 2, …) }　<span>第 k 级暗环：e = kλ/2</span></p>
+      <p>由于薄膜厚度 e 只随到接触点的径向距离 r 变化，厚度相同处连成以接触点为圆心的同心圆环，故称为<b>等厚干涉条纹</b>。理想接触处 e = 0，光程差 δ = λ/2，因此中央为零级暗斑。若中心有微小灰尘或透镜压扁形成附加间隙 e₀，或观察透射光时无半波损失，中心明暗会发生变化。</p>
+    </div>
+
+    <div class="card prep-unit" data-panel="3" hidden>
+      <small>实验原理 · 二</small>
+      <h2>曲率半径公式、逐差法与不确定度</h2>
+      <p>先从几何关系导出半径平方与级次的线性关系，再说明为什么用逐差法 <i>d</i><sub>m</sub>² − <i>d</i><sub>n</sub>² 而不是直接测 <i>d</i><sub>k</sub>²，以及如何统一单位估算不确定度。</p>
+      <h3>① 曲率半径测量公式与逐差法</h3>
+      <ol class="mathsteps">
+        <li>设透镜球面曲率半径为 R，第 k 级暗环半径为 r<sub>k</sub>（直径 d<sub>k</sub> = 2r<sub>k</sub>），对应空气膜厚为 e。由直角三角形几何关系：r<sub>k</sub>² = R² − (R − e)² = 2Re − e²。</li>
+        <li>因实验中 R ≈ 850–1000 mm 远大于 e（微米量级），略去高阶小量 e²，得 r<sub>k</sub>² ≈ 2Re，即 d<sub>k</sub>² ≈ 8Re。</li>
+        <li>理想接触时第 k 级暗环满足 e = kλ/2，故 r<sub>k</sub>² = kRλ，即 d<sub>k</sub>² = 4kRλ。</li>
+        <li>实际中心常有弹性形变或灰尘引起附加厚度 e₀（及零级不确定），令第 m 级与第 n 级暗环的直径平方相减，可将共同的 8Re₀ 消去，得到逐差法核心公式：</li>
+      </ol>
+      <p class="equ">R = (d<sub>m</sub>² − d<sub>n</sub>²) / [4(m − n)λ]　<span>实验中 m−n = 30，如 50−20, 49−19, …, 45−15</span></p>
+      <p>优点：既消除了中心形变/灰尘引入的系统误差，又充分利用全部测量数据，减小偶然误差。并且根据同心圆几何定理，即使测量时十字叉丝未严格通过圆心，测得的是同一条水平线截出的弦长，两同心圆的<b>直径平方差仍等于弦的平方差</b>！</p>
+
+      <h3>② 不确定度估算与单位统一</h3>
+      <ol class="mathsteps">
+        <li>设 <i>N</i> = 6 组逐差结果 (<i>d</i><sub>m</sub>² − <i>d</i><sub>n</sub>²)<sub>i</sub> 的样本标准偏差（A 类不确定度分量）为 Δ<sub>(d<sub>m</sub>²−d<sub>n</sub>²)</sub> = √[ 1/(6−1) · ∑ ((<i>d</i><sub>m</sub>² − <i>d</i><sub>n</sub>²)<sub>i</sub> − 均值)² ]。</li>
+        <li>考虑钠光灯波长不确定度 Δ<sub>λ</sub> = 0.2 nm（λ = 589.3 nm）和环数判读不确定度 Δ<sub>m</sub> = Δ<sub>n</sub> = 0.1，合成相对不确定度：</li>
+      </ol>
+      <p class="equ">Δ<sub>R</sub>/R = √[ (Δ<sub>λ</sub>/λ)² + (Δ<sub>m</sub>² + Δ<sub>n</sub>²)/(m − n)² + (Δ<sub>(d<sub>m</sub>²−d<sub>n</sub>²)</sub> / (d<sub>m</sub>² − d<sub>n</sub>²))² ]　<span>绝对不确定度 Δ<sub>R</sub> = R̄ · (Δ<sub>R</sub>/R)</span></p>
+      <details>
+        <summary>对照教材/PPT 5# 示范算例检查数量级与单位换算</summary>
+        <p><strong>单位统一提醒：</strong>把 <i>d</i><sub>m</sub>、<i>d</i><sub>n</sub> 和 λ 都统一换算成 <b>mm</b>（λ = 589.3 nm = 5.893 × 10<sup>−4</sup> mm）！例如 5# 牛顿环 6 组均值 (<i>d</i><sub>m</sub>² − <i>d</i><sub>n</sub>²)̄ = 60.90 mm²，则 <i>R</i>̄ = 60.90 / (4 × 30 × 589.3 × 10<sup>−6</sup>) ≈ 861 mm；Δ<sub>(d<sub>m</sub>²−d<sub>n</sub>²)</sub> ≈ 0.22 mm²，Δ<sub>R</sub> / <i>R</i> ≈ 0.0060，Δ<sub>R</sub> ≈ 5–6 mm，标准表达 <i>R</i> = (861 ± 6) mm。</p>
+      </details>
+    </div>
+
+    <div data-panel="4" hidden>
+      <div class="layout">
+        <article>
+          <div class="stage">
+            <div class="scenehead">
+              <small>光学演示台</small>
+              <span id="number"></span>
+            </div>
+            <h2 id="title"></h2>
+            <div id="opticsTools">
+              <div class="ray-options" role="group" aria-label="演示内容">
+                <button type="button" data-view="raypath" aria-pressed="true">反射光路与半波损失</button>
+                <button type="button" data-view="ringdist" aria-pressed="false">等厚环纹分布</button>
+              </div>
+              <div class="ray-options" id="curvatures" role="group" aria-label="选择曲率半径" hidden></div>
+              <p id="rayReading"></p>
+            </div>
+            <canvas id="scene" width="880" height="330" aria-label="牛顿环原理、读数显微镜或空程差教学动画"></canvas>
+            <p id="caption"></p>
+            <div class="controls">
+              <button id="play">播放演示</button>
+              <button id="back">上一步</button>
+              <button id="next">下一步</button>
+              <label>进度 <input type="range" id="timeline" min="0" max="100" value="0"></label>
+            </div>
+          </div>
+          <div class="card">
+            <small>动手验证</small>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </article>
+        <aside>
+          <div class="card menu">
+            <small>本次预习</small>
+            <h2>演示目录</h2>
+            <div id="lessons"></div>
+          </div>
+          <div class="card">
+            <small>教材导读</small>
+            <h3 id="pageName"></h3>
+            <p id="guide"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <details class="card" id="materials">
+      <summary>补充教学图</summary>
+      <label>添加补充教学图 <input type="file" id="material" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="materialView" hidden alt="补充教学图">
+      <label>图片导读或观察任务<textarea id="materialText" placeholder="请学生在这张图上找到什么？"></textarea></label>
+      <button id="exportLesson">导出图文教学包</button>
+      <label>打开教师分享的图文教学包<input id="importLesson" type="file" accept=".json"></label>
+      <p id="packStatus" role="status"></p>
+    </details>
+  </section>
+
+  <section id="measure" hidden>
+    <section id="record">
+      <h2>表 8-1　平凸透镜曲率半径的测量数据记录</h2>
+      <label>数据来源 <select id="mode"><option value="real">课堂实测</option><option value="demo">模拟练习（5# 算例）</option></select></label>
+      <label>实验日期 <input id="labDate" type="date"></label>
+      <label>专业 <input id="major"></label>
+      <label>仪器组号 <input id="instrument"></label>
+      <label>牛顿环编号 <input id="ringId" placeholder="例如 5#"></label>
+      <label>钠光灯波长 λ / nm <input id="wavelength" type="number" min="400" max="750" step="0.1" value="589.3"></label>
+      <p>从右 50 环开始，单向连续向左测至左 50 环，中途切勿回移。分别记录第 m 级（50–45）与第 n 级（20–15）暗环左右两侧的读数显微镜位置（单位 mm，保留三位小数，如 <code>18.892</code>）。</p>
+      <div id="readingHint" role="status"></div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>m</th>
+              <th>m 左 / mm</th>
+              <th>m 右 / mm</th>
+              <th>d<sub>m</sub> / mm</th>
+              <th>n</th>
+              <th>n 左 / mm</th>
+              <th>n 右 / mm</th>
+              <th>d<sub>n</sub> / mm</th>
+              <th>d<sub>m</sub>² − d<sub>n</sub>² / mm²</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><small>单向扫描消除空程差；模拟练习和课堂实测数据分别保存在当前浏览器中。</small></p>
+    </section>
+
+    <section>
+      <details>
+        <summary>数据处理与核对（查看参考答案前完成）</summary>
+        <p>任选一组对，根据左右位置求直径 d<sub>m</sub> = |x<sub>右</sub> − x<sub>左</sub>| 与 d<sub>n</sub>，计算逐差项 d<sub>m</sub>² − d<sub>n</sub>²，再用全部有效组的平均值估算曲率半径 R̄。</p>
+        <label for="procedurePlan">测量方案与注意事项：用自己的话说明如何调节显微镜消视差、避免压坏物镜，以及如何避免螺距空程差。</label>
+        <textarea id="procedurePlan"></textarea>
+        <label for="work">写出曲率半径 R̄ 与不确定度 Δ<sub>R</sub> 的完整代入计算过程（注意将 nm 换算为 mm）：</label>
+        <textarea id="work"></textarea>
+        <label>待核对环对 <select id="pick"></select></label>
+        <label>所选环对 d<sub>m</sub>² − d<sub>n</sub>² / mm² <input id="diffSq" type="number" step="any" placeholder="60.90"></label>
+        <label>平均曲率半径 R̄ / mm <input id="radiusInput" type="number" step="any" placeholder="861"></label>
+        <button id="check">核对这一组</button>
+        <output id="mathFeedback" aria-live="polite"></output>
+        <details>
+          <summary>需要计算提示</summary>
+          d<sub>m</sub> = |x<sub>m右</sub> − x<sub>m左</sub>|，d<sub>n</sub> = |x<sub>n右</sub> − x<sub>n左</sub>|。注意把 λ = 589.3 nm 换算为 589.3 × 10<sup>−6</sup> mm，再代入 R̄ = (d<sub>m</sub>² − d<sub>n</sub>²) / [4(m − n)λ]，其中 m − n = 30。
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>直径平方线性图与不确定度自动计算</summary>
+        <p>横轴为暗环级次 k，纵轴为直径平方 d<sub>k</sub>²。理想等厚干涉下 d<sub>k</sub>² 随 k 呈严格线性关系，斜率为 4Rλ。</p>
+        <div id="plot">填写一组完整环对数据后显示 d<sub>k</sub>² − k 关系图。</div>
+        <h3>逐差平均值、曲率半径与不确定度汇总</h3>
+        <p>按教材公式：Δ<sub>m</sub> = Δ<sub>n</sub> = 0.1，Δ<sub>λ</sub> = 0.2 nm，m − n = 30，样品标准差按 N − 1 计算。</p>
+        <div id="stats"></div>
+        <details>
+          <summary>为什么叉丝未过环心仍能测出准确 R？</summary>
+          设水平扫描线距圆心垂直偏移量为 y₀，由勾股定理，测得第 k 环弦长 c<sub>k</sub> 满足 (c<sub>k</sub>/2)² = r<sub>k</sub>² − y₀²，故 c<sub>m</sub>² − c<sub>n</sub>² = 4(r<sub>m</sub>² − y₀²) − 4(r<sub>n</sub>² − y₀²) = d<sub>m</sub>² − d<sub>n</sub>²，偏移量 y₀² 完全抵消！
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <h2>实验现象观察与误差分析</h2>
+      <label for="note">记录你在测微显微镜中观察到的中心斑明暗、环间距变化规律，并分析一个主要误差来源。</label>
+      <textarea id="note"></textarea>
+    </section>
+  </section>
+
+  <section id="extension" hidden aria-labelledby="extensionTitle">
+    <h2 id="extensionTitle">扩展</h2>
+    <div class="extension-nav" role="group" aria-label="选择扩展演示">
+      <button type="button" id="chooseColor" aria-pressed="true" aria-controls="colorPanel">为什么出现彩色牛顿环</button>
+      <button type="button" id="chooseFringe" aria-pressed="false" aria-controls="fringePanel">为什么有的是竖直条纹有的是牛顿环</button>
+      <span id="extensionCount" role="status"></span>
+    </div>
+
+    <article class="stage extension-stage">
+      <section id="colorPanel" aria-labelledby="colorTitle">
+        <h3 id="colorTitle">为什么白光入射时会出现彩色的牛顿环，且外圈逐渐褪成白光？</h3>
+        <div class="extension-optics" id="colorScene">
+          <figure>
+            <figcaption>不同波长光强分布与环半径比较</figcaption>
+            <canvas id="colorCompareCanvas" width="460" height="270" aria-label="红光、绿光、蓝光环半径 r_k = sqrt(k R lambda) 错开叠加的径向光强曲线"></canvas>
+          </figure>
+          <figure>
+            <figcaption>二维干涉视场实时模拟</figcaption>
+            <canvas id="colorRingsCanvas" width="460" height="270" aria-label="单色钠光、红绿蓝三色或连续白光照射下的牛顿环干涉彩图"></canvas>
+          </figure>
+        </div>
+        <p id="colorCaption" class="extension-caption"></p>
+        <div class="extension-settings">
+          <label>光源类型
+            <select id="lightSourceMode">
+              <option value="sodium">单色钠光（589.3 nm）</option>
+              <option value="rgb">红绿蓝三色对比（650 / 532 / 450 nm）</option>
+              <option value="white" selected>连续白光（400–700 nm 叠加）</option>
+            </select>
+          </label>
+          <label>光谱展宽程度 <output id="spectrumSpreadValue" for="spectrumSpread"></output><input id="spectrumSpread" type="range" min="0" max="100" step="1" value="100"></label>
+          <label>透镜曲率半径 R <output id="colorRadiusValue" for="colorRadius"></output><input id="colorRadius" type="range" min="600" max="1400" step="20" value="900"></label>
+          <label>中心附加空气间隙 e₀ <output id="centerGapValue" for="centerGap"></output><input id="centerGap" type="range" min="0" max="0.60" step="0.02" value="0.00"></label>
+        </div>
+      </section>
+
+      <section id="fringePanel" hidden aria-labelledby="fringeTitle">
+        <h3 id="fringeTitle">为什么有时看到竖直条纹（空气劈尖），有时看到同心牛顿环？</h3>
+        <div class="extension-optics" id="fringeScene">
+          <figure>
+            <figcaption>空气薄膜截面与厚度轮廓 e(x, y)</figcaption>
+            <canvas id="wedgeProfileCanvas" width="460" height="270" aria-label="上表面倾斜平面、球面或局部凸起与平板玻璃间空气膜截面图"></canvas>
+          </figure>
+          <figure>
+            <figcaption>俯视等厚干涉条纹与等高线</figcaption>
+            <canvas id="fringeFieldCanvas" width="460" height="270" aria-label="劈尖竖直平行条纹、牛顿环同心圆环与倾斜球面偏心圆环的实时演化"></canvas>
+          </figure>
+        </div>
+        <p id="fringeCaption" class="extension-caption"></p>
+        <div class="extension-settings">
+          <label>几何构型预设
+            <select id="surfacePreset">
+              <option value="wedge">空气劈尖（平面 + 倾角 → 等距竖直条纹）</option>
+              <option value="mixed">球面叠加倾斜（偏心圆环过渡）</option>
+              <option value="newton" selected>标准牛顿环（对称球面 → 内疏外密同心环）</option>
+              <option value="defect">光学平面度检验（局部凹凸 → 条纹弯曲闭合）</option>
+            </select>
+          </label>
+          <label>上表面球面曲率 <output id="curvatureValue" for="curvatureSlider"></output><input id="curvatureSlider" type="range" min="0" max="100" step="1" value="100"></label>
+          <label>空气劈尖倾角 θ <output id="tiltValue" for="tiltSlider"></output><input id="tiltSlider" type="range" min="0" max="100" step="1" value="0"></label>
+          <label class="ext-check"><input id="showContours" type="checkbox" checked> 叠加等厚轮廓线</label>
+        </div>
+      </section>
+
+      <div class="extension-playback" id="extensionPlayback">
+        <button type="button" id="extensionPlay">播放演示</button>
+        <progress id="extensionProgress" aria-label="当前演示观看进度" max="15" value="0"></progress>
+        <span id="extensionTime"></span>
+      </div>
+    </article>
+
+    <div class="card extension-notes">
+      <div id="colorNotes">
+        <h3>原理拆解：为什么出现彩色牛顿环？</h3>
+        <p>由暗环半径公式 <i>r</i><sub>k</sub> = √(<i>kRλ</i>)（或亮环 <i>r</i><sub>k</sub> = √((<i>k</i> − 1/2)<i>Rλ</i>)）可知，<strong>同一级次的干涉环半径与波长平方根 √λ 成正比</strong>。红光波长最长，圆环半径最大；紫光波长最短，圆环半径最小。</p>
+        <p>当白光（包含 400–700 nm 连续波长）垂直入射时，各单色光的干涉环在空间上<strong>同心但半径错开</strong>：在中心接触处 <i>e</i> = 0，所有波长的光程差同为 λ/2，相消叠加仍呈<strong>中央暗斑</strong>；紧邻中心向外，蓝紫光最先到达第一亮环，随后绿、黄、红光依次出现第一亮环，因此第 1–5 级形成色彩鲜艳的同心彩色环带；到了更外圈（级次 <i>k</i> &gt; 6），不同波长的相邻级次亮暗环彼此重叠混色，逐渐消褪并混合为均匀白光。</p>
+        <div class="ext-compare">
+          <figure>
+            <img src="instruments/white-newton-rings.png" alt="白光入射下的彩色牛顿环实物照片，中央为暗斑，周围是彩色环带">
+            <figcaption>实物对照：白光入射下的彩色牛顿环</figcaption>
+          </figure>
+          <figure>
+            <img src="instruments/mono-newton-rings.png" alt="单色钠光下的明暗相间牛顿环照片">
+            <figcaption>实物对照：单色钠光（589.3 nm）下的牛顿环</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary>生活中的彩色薄膜干涉：肥皂泡、油膜与手机屏幕</summary>
+          <p>阳光照射肥皂泡、水面油膜或两片紧贴玻璃（如手机贴膜未压平产生的不规则空气薄层）时，只要膜厚在亚微米到几微米之间，不同波长就会在相同位置满足不同的增强/相消条件，从而呈现五颜六色的等厚干涉条纹。</p>
+        </details>
+      </div>
+
+      <div id="fringeNotes" hidden>
+        <h3>原理拆解：为什么有的是竖直条纹，有的是牛顿环？</h3>
+        <p>无论是竖直条纹还是牛顿环，<strong>物理本质完全相同——都是等厚干涉</strong>：凡是空气薄膜厚度 <i>e</i>(<i>x</i>, <i>y</i>) 相等的点，就会连成同一条亮纹或暗纹，即<strong>干涉条纹本质上是空气膜厚度的“等高线”</strong>。</p>
+        <p><strong>1. 为什么出现竖直直条纹（空气劈尖）：</strong>当上下两块都是<strong>平面玻璃</strong>且彼此夹有微小楔角 θ 时，膜厚只随水平坐标线性变化 <i>e</i>(<i>x</i>) = <i>x</i> tan θ ≈ <i>x</i>θ。此时“等厚点”就是平行于交棱的直线，于是观察到<strong>等间距、互相平行的竖直直条纹</strong>（相邻条纹间距 <i>b</i> = λ / (2 tan θ)）。</p>
+        <p><strong>2. 为什么出现同心牛顿环：</strong>当上方换作<strong>球面（平凸透镜）</strong>与下方平玻璃板接触时，膜厚呈轴对称二次函数分布 <i>e</i>(<i>r</i>) ≈ <i>r</i>² / (2<i>R</i>)。此时“等厚点”是以接触点为圆心的同心圆，且随 <i>r</i> 增大厚度变化越来越快，于是形成<strong>内疏外密、零级居中的同心牛顿环</strong>。</p>
+        <p><strong>3. 如果球面同时带有一点倾斜呢？</strong>若平凸透镜没有放正（或表面存在局部凹凸），总厚度为 <i>e</i>(<i>x</i>, <i>y</i>) = <i>x</i>θ + (<i>x</i>² + <i>y</i>²) / (2<i>R</i>)。配方后可知等高线仍是以某偏心位置为中心的圆，这正解释了实验中牛顿环圆心可能偏离视场中心，以及工业上用“样板等厚干涉”检测镜面加工平整度、测量细丝直径的原理！</p>
+        <details>
+          <summary>对比公式：劈尖条纹间距 vs 牛顿环半径</summary>
+          <p>空气劈尖：<i>e</i>(<i>x</i>) = <i>x</i>θ，相邻暗纹间距 Δ<i>x</i> = λ / (2θ)（等间距）；牛顿环：<i>e</i>(<i>r</i>) = <i>r</i>² / (2<i>R</i>)，第 <i>k</i> 暗环 <i>r</i><sub>k</sub> = √(<i>kRλ</i>)，环距 Δ<i>r</i> ∝ 1 / √<i>k</i>（内疏外密）。</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="card extension-discussion">
+      <label for="extensionDiscussion"><strong>扩展分析与讨论（选填）</strong></label>
+      <p id="extensionPrompt">1）结合“为什么出现彩色牛顿环”演示，解释为什么白光牛顿环中央是暗斑、内圈色彩鲜明而外圈变白？2）结合“竖直条纹与牛顿环”演示，说明等厚干涉条纹形状与空气薄膜厚度分布 e(x, y) 之间的对应关系。</p>
+      <textarea id="extensionDiscussion" rows="4" aria-describedby="extensionPrompt" placeholder="写下你的观察与物理分析。填写后随报告导出，留空则省略本节。"></textarea>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="layout">
+      <article class="card">
+        <h2>导出实验报告</h2>
+        <fieldset id="thinking">
+          <legend>教材思考题</legend>
+        </fieldset>
+        <label>分析与讨论<textarea id="analysis" placeholder="结合实验数据与不确定度计算结果，分析影响曲率半径测量精度的主要因素及改进方法。"></textarea></label>
+        <label>上传光路图或推导草稿<input type="file" id="figure" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="figureView" hidden alt="学生上传的作品">
+        <button id="submit">生成作业文件</button>
+        <p id="submitStatus" role="status"></p>
+      </article>
+      <aside class="card">
+        <small>作业交接</small>
+        <h3>查看批注与订正</h3>
+        <p>草稿保存在当前浏览器。把生成的作业文件交给老师；收到批改文件后在此打开。需要订正时修改报告，再提交新版。</p>
+        <input id="receive" type="file" accept=".json">
+        <p id="returned" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="teacher" hidden>
+    <div class="card">
+      <small>教师工作台</small>
+      <h2>批改一份实验报告</h2>
+      <p>打开学生交来的作业文件，查看预习作答、表 8-1 原始读数、曲率半径计算与思考题。批改文件可发回学生。</p>
+      <input id="incoming" type="file" accept=".json">
+      <p id="teacherMessage" role="status"></p>
+      <div id="grading" hidden>
+        <h3 id="studentName"></h3>
+        <div id="evidence"></div>
+        <label>批注位置
+          <select id="target">
+            <option>预习作答</option>
+            <option>表 8-1 原始读数</option>
+            <option>光路图</option>
+            <option>数据处理与不确定度</option>
+            <option>教材思考题</option>
+            <option>分析与讨论</option>
+          </select>
+        </label>
+        <label>给学生的批注<textarea id="comment"></textarea></label>
+        <label>成绩（0–100）<input id="score" type="number" min="0" max="100"></label>
+        <label>处理结果
+          <select id="decision">
+            <option>退回订正</option>
+            <option>通过</option>
+          </select>
+        </label>
+        <button id="grade">导出批改文件</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" id="advance" hidden>
+    <button id="continue">下一环节 →</button>
+  </div>
+</main>
+
+<div id="pasteNotice" role="status" hidden></div>
+
+<template id="processingTemplate">
+  <section class="processing-sheet" aria-label="数据处理模板">
+    <p><strong>2. 数据处理（写数据处理过程；注意测量结果及其不确定度的有效位数）</strong></p>
+    <div>
+      <p>（1）运用逐差法处理数据，求 <math><mover><mrow><msubsup><mi>d</mi><mi>m</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mi>n</mi><mn>2</mn></msubsup></mrow><mo>¯</mo></mover></math>；</p>
+      <p>（2）应用 <math><mover><mi>R</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mover><mrow><msubsup><mi>d</mi><mi>m</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mi>n</mi><mn>2</mn></msubsup></mrow><mo>¯</mo></mover><mrow><mn>4</mn><mo>(</mo><mi>m</mi><mo>−</mo><mi>n</mi><mo>)</mo><mi>λ</mi></mrow></mfrac></math>，计算平凸透镜曲率半径的平均值（λ = 589.3 nm = 5.893×10<sup>−4</sup> mm，m − n = 30）；</p>
+    </div>
+    <div>
+      <p>（3）不确定度的估算：</p>
+      <p class="sheet-equation"><math><msub><mi>Δ</mi><mrow><mo>(</mo><msubsup><mi>d</mi><mi>m</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mi>n</mi><mn>2</mn></msubsup><mo>)</mo></mrow></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msup><mrow><mo>[</mo><msub><mrow><mo>(</mo><msubsup><mi>d</mi><mi>m</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mi>n</mi><mn>2</mn></msubsup><mo>)</mo></mrow><mi>i</mi></msub><mo>−</mo><mover><mrow><msubsup><mi>d</mi><mi>m</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mi>n</mi><mn>2</mn></msubsup></mrow><mo>¯</mo></mover><mo>]</mo></mrow><mn>2</mn></msup></mrow></msqrt></math></p>
+      <p class="sheet-equation"><math><mfrac><msub><mi>Δ</mi><mi>R</mi></msub><mi>R</mi></mfrac><mo>=</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><msub><mi>Δ</mi><mi>λ</mi></msub><mi>λ</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mn>1</mn><mrow><mi>m</mi><mo>−</mo><mi>n</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mrow><mo>(</mo><msubsup><mi>Δ</mi><mi>m</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Δ</mi><mi>n</mi><mn>2</mn></msubsup><mo>)</mo></mrow><mo>+</mo><msup><mrow><mo>[</mo><mfrac><msub><mi>Δ</mi><mrow><mo>(</mo><msubsup><mi>d</mi><mi>m</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mi>n</mi><mn>2</mn></msubsup><mo>)</mo></mrow></msub><mover><mrow><msubsup><mi>d</mi><mi>m</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mi>n</mi><mn>2</mn></msubsup></mrow><mo>¯</mo></mover></mfrac><mo>]</mo></mrow><mn>2</mn></msup></mrow></msqrt></math></p>
+      <p class="sheet-equation">绝对不确定度：Δ<sub>R</sub> = R̄ · (Δ<sub>R</sub> / R)　　结果表示：R = R̄ ± Δ<sub>R</sub>（单位：mm，Δ<sub>λ</sub> = 0.2 nm，Δ<sub>m</sub> = Δ<sub>n</sub> = 0.1）</p>
+    </div>
+  </section>
+</template>
+
+<footer>大学物理实验 · 光学实验室</footer>
+
+<dialog id="login">
+  <form>
+    <h2>进入牛顿环实验室</h2>
+    <label>姓名<input name="student" required maxlength="50"></label>
+    <label>学号<input name="number" required maxlength="50"></label>
+    <label>课堂密码<input name="password" type="password" required></label>
+    <p role="status"></p>
+    <button>进入实验</button>
+    <button type="button" id="cancelLogin">返回书架</button>
+  </form>
+</dialog>
+
+<script src="course-config.js?v=20261217-lab8"></script>
+<script src="micrometer.js?v=20261217-lab8"></script>
+<script src="classroom.js?v=20261217-lab8"></script>
+<script src="newton-data.js?v=20261217-lab8"></script>
+<script src="validation.js?v=20261217-lab8"></script>
+<script src="reports.js?v=20261217-lab8"></script>
+<script src="preparation.js?v=20261217-lab8"></script>
+<script src="measurement.js?v=20261217-lab8"></script>
+<script src="workbook.js?v=20261217-lab8"></script>
+<script src="extension.js?v=20261217-lab8"></script>
+<script src="journey.js?v=20261217-lab8"></script>
+<script src="draft-backup.js?v=20261217-lab8"></script>
+</body>
+</html>
